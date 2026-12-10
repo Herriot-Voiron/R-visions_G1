@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objectif mercredi : réviser la géo des métropoles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1f2430; --muted:#5d6475; --line:#e3dfd4;
+  --accent:#1f6f8b; --accent2:#e07a2f; --ok:#2f8a4a; --ko:#c0392b; --soft:#eaf3f6; --soft2:#fdf1e6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;padding-bottom:84px}
+header.top{background:var(--accent);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+header.top .row{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+header.top h1{font-size:1.05rem;margin:0;font-weight:700}
+.xpbox{text-align:right;font-size:.85rem;white-space:nowrap}
+.xpbar{height:6px;background:rgba(255,255,255,.3);border-radius:4px;margin-top:4px;width:120px;overflow:hidden}
+.xpbar span{display:block;height:100%;background:#ffd38a;width:0;transition:width .5s}
+main{max-width:760px;margin:0 auto;padding:16px}
+.view{display:none}
+.view.active{display:block}
+h2{font-size:1.35rem;margin:.2em 0 .6em}
+h3{font-size:1.1rem;margin:1.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card.soft{background:var(--soft);border-color:#cfe3ea}
+.card.warm{background:var(--soft2);border-color:#f3d6bb}
+.muted{color:var(--muted);font-size:.93rem}
+.big{font-size:2.2rem;font-weight:700;line-height:1;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tile:active{transform:scale(.98)}
+.tile .ico{font-size:1.6rem}
+.tile b{display:block;margin-top:4px}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#fff;cursor:pointer;font-weight:700}
+button.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+button.orange{background:var(--accent2)}
+button.small{padding:6px 10px;font-size:.9rem}
+button:disabled{opacity:.45;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:30;padding:4px 2px env(safe-area-inset-bottom)}
+nav.bottom button{background:none;color:var(--muted);font-weight:400;font-size:.72rem;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;border-radius:0}
+nav.bottom button .i{font-size:1.3rem}
+nav.bottom button.on{color:var(--accent);font-weight:700}
+.day{display:flex;gap:12px;align-items:flex-start}
+.day .d{min-width:58px;text-align:center;background:var(--soft);border-radius:10px;padding:6px 4px;font-weight:700;font-size:.85rem}
+.day .d.today{background:var(--accent2);color:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--accent);margin-right:4px}
+.tag.o{background:var(--soft2);color:#a5521a}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:400;margin:6px 0}
+.opt.good{border-color:var(--ok);background:#e9f6ed}
+.opt.bad{border-color:var(--ko);background:#fbeaea}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:.95rem}
+.fb.good{background:#e9f6ed;border-left:4px solid var(--ok)}
+.fb.bad{background:#fbeaea;border-left:4px solid var(--ko)}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--accent2);background:#fffaf4;border-radius:0 8px 8px 0;font-style:italic}
+.copie{font-family:"Segoe Print","Comic Sans MS",cursive,sans-serif;font-size:.95rem;background:#fffef6;border:1px dashed #d9cfa8;padding:10px 12px;border-radius:8px}
+textarea{width:100%;min-height:150px;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;resize:vertical}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.flip{perspective:1000px;height:230px;margin:10px 0;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.turned .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--line)}
+.flip .front{background:#fff;font-size:1.3rem;font-weight:700}
+.flip .back{background:var(--soft);transform:rotateY(180deg);font-size:1rem;overflow:auto}
+.progress{height:10px;background:#e8e4d8;border-radius:6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--ok);transition:width .4s}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;opacity:.45;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;border-color:#f0c36d;background:#fffaf0}
+.badge .e{font-size:2rem}
+.badge b{display:block;font-size:.95rem;margin:4px 0}
+.badge small{color:var(--muted);font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1f2430;color:#fff;padding:12px 16px;border-radius:12px;max-width:92%;opacity:0;transition:all .35s;z-index:50;font-size:.95rem;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:18px;padding:22px;text-align:center;max-width:340px;animation:pop .45s}
+.modal .box .e{font-size:3.4rem}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+table.data{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+table.data th{background:var(--soft)}
+.pill{display:inline-block;padding:6px 10px;border-radius:20px;border:2px solid var(--line);background:#fff;margin:4px 4px 0 0;cursor:pointer;font-size:.95rem}
+.pill.sel{border-color:var(--accent);background:var(--soft)}
+.pill.used{opacity:.35;pointer-events:none}
+.slot{min-height:44px;border:2px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0;background:#fff}
+.prompt{white-space:pre-wrap;background:#f4f6fa;border:1px solid #dde3ee;border-radius:10px;padding:12px;font-size:.9rem;max-height:260px;overflow:auto}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0}
+.pyr div{background:var(--accent);color:#fff;border-radius:6px;padding:6px 10px;text-align:center;font-weight:700;font-size:.9rem}
+.pyr .p1{width:40%;background:#3d8aa6}.pyr .p2{width:65%;background:#2a7a96}.pyr .p3{width:90%;background:#1f6f8b}
+.cdown{display:flex;align-items:center;gap:14px}
+.list-tight li{margin-bottom:4px}
+a{color:var(--accent)}
+.hidden{display:none}
+@media (max-width:420px){.grid2{grid-template-columns:1fr 1fr}.flip{height:260px}body{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="row">
+    <h1>🗺️ Objectif mercredi</h1>
+    <div class="xpbox"><span id="lvlName">Niveau 1</span> · <b id="xpVal">0</b> pts
+      <div class="xpbar"><span id="xpFill"></span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ========== ACCUEIL ========== -->
+<section class="view active" id="v-home">
+  <div class="card warm">
+    <div class="cdown">
+      <div class="big" id="jx">J-?</div>
+      <div><b>Contrôle de géographie : mercredi 16 décembre, 2 heures.</b><br>
+      <span class="muted" id="hello">15 minutes par jour suffisent. Une heure d’un coup quand tu peux, c’est du bonus.</span></div>
+    </div>
+  </div>
+
+  <div class="card soft">
+    <b>Le plan en une phrase</b>
+    <p style="margin:.4em 0 0">Ton dernier DS a montré une seule vraie faiblesse : tu <b>répètes</b> le document au lieu de l’<b>expliquer</b>. On règle ça d’abord, puis on l’applique à la géographie des métropoles, en particulier à une <b>étude de cas sur une autre métropole que Lyon</b> à partir de cartes et de chiffres.</p>
+  </div>
+
+  <div class="card">
+    <b>Mission du jour</b>
+    <div id="todayMission" style="margin-top:6px"></div>
+  </div>
+
+  <div class="grid2">
+    <button class="tile" data-go="plan"><span class="ico">📅</span><b>Mon planning</b><span class="muted">6 jours, 15 min</span></button>
+    <button class="tile" data-go="atelier"><span class="ico">✍️</span><b>Atelier copie</b><span class="muted">De la paraphrase à l’explication</span></button>
+    <button class="tile" data-go="notions"><span class="ico">🧠</span><b>Notions</b><span class="muted">Cartes à retourner</span></button>
+    <button class="tile" data-go="quiz"><span class="ico">🎯</span><b>Quiz</b><span class="muted">S’entraîner, gagner des points</span></button>
+    <button class="tile" data-go="cas"><span class="ico">🏙️</span><b>Études de cas</b><span class="muted">Bordeaux, Nantes, Toulouse, Grenoble</span></button>
+    <button class="tile" data-go="methode"><span class="ico">🧭</span><b>Méthode du jour J</b><span class="muted">Les 3 formes possibles</span></button>
+    <button class="tile" data-go="ia"><span class="ico">🤖</span><b>Prompts IA</b><span class="muted">À coller dans une IA</span></button>
+    <button class="tile" data-go="badges"><span class="ico">🏅</span><b>Mes badges</b><span class="muted" id="badgeCount">0 badge</span></button>
+  </div>
+</section>
+
+<!-- ========== PLANNING ========== -->
+<section class="view" id="v-plan">
+  <h2>📅 Mon planning</h2>
+  <p class="muted">Chaque jour : une mission de 15 minutes. Si tu as une heure devant toi (le week-end par exemple), fais aussi la séance longue. Coche au fur et à mesure : chaque case rapporte des points.</p>
+  <div id="planList"></div>
+</section>
+
+<!-- ========== ATELIER ========== -->
+<section class="view" id="v-atelier">
+  <h2>✍️ Atelier : réparer ma copie d’histoire</h2>
+  <div class="card soft">
+    <p style="margin-top:0">Ton DS sur Saint-Just a eu 7/20. Le professeur a écrit : « Compréhension générale, les idées ne sont pas comprises », « Tu confonds deux notions différentes », « Non plus », « Donc ? ».</p>
+    <p>Ce n’est pas un problème de travail : tu as cité, tu as fait un plan, tu as une intro. Le problème est <b>un seul étage de ta pyramide</b>, l’étage « explication ». Tu le connais déjà :</p>
+    <div class="pyr"><div class="p1">Citation</div><div class="p2">Explication</div><div class="p3">Idée principale</div></div>
+    <p style="margin-bottom:0">Dans ta copie, après chaque citation, tu écris « en expliquant que… » puis tu redis la citation avec d’autres mots. C’est de la <b>paraphrase</b>. Expliquer, c’est <b>ajouter quelque chose que le document ne dit pas</b> : une définition, une date, un contexte, une conséquence. Cinq étapes pour corriger ça.</p>
+  </div>
+  <div id="atelierSteps"></div>
+</section>
+
+<!-- ========== NOTIONS ========== -->
+<section class="view" id="v-notions">
+  <h2>🧠 Les notions du chapitre</h2>
+  <p class="muted">Lis la notion, essaie de la définir dans ta tête (ou à voix haute), puis touche la carte. Sois honnête : « À revoir » remet la carte plus loin dans le paquet.</p>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span><b id="ncount">0</b> / <span id="ntotal">0</span> sues</span>
+      <button class="small ghost" id="nreset">Remélanger</button>
+    </div>
+    <div class="progress" style="margin-top:6px"><span id="nprog"></span></div>
+    <div class="flip" id="flip"><div class="inner">
+      <div class="face front" id="ffront"></div>
+      <div class="face back" id="fback"></div>
+    </div></div>
+    <div class="btnrow" style="justify-content:center">
+      <button class="orange" id="nno">À revoir</button>
+      <button id="nyes" style="background:var(--ok)">Je savais ✔</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="view" id="v-quiz">
+  <h2>🎯 Quiz</h2>
+  <div id="quizMenu"></div>
+  <div id="quizZone"></div>
+</section>
+
+<!-- ========== CAS ========== -->
+<section class="view" id="v-cas">
+  <h2>🏙️ Études de cas : une autre métropole que Lyon</h2>
+  <div class="card soft">
+    <p style="margin-top:0">D’après tes notes, le contrôle sera sans doute une <b>étude de cas</b> : une série de cartes (état-major, 1950, aujourd’hui) et des données démographiques sur une métropole comme Nantes, Bordeaux ou Toulouse. Il faudra <b>montrer les étapes</b>, comme pour Lyon.</p>
+    <p style="margin-bottom:0">Pour chaque ville : une carte d’identité avec de vrais chiffres INSEE, un corpus d’entraînement, des questions avec corrigé, puis un paragraphe à rédiger. Le corpus est <b>décrit avec des mots</b> : va voir les vraies cartes avec le lien « Remonter le temps » de l’IGN.</p>
+  </div>
+  <div class="card warm" id="jeux">
+    <h3 style="margin-top:0">🎮 D’abord, savoir où elles sont</h3>
+    <p>Avant d’étudier une métropole, il faut pouvoir la placer sur une carte. Deux jeux en ligne pour t’entraîner : vise un sans-faute !</p>
+    <div class="btnrow">
+      <a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.jeux-geographiques.com/jeux-en-ligne-Jeu-Villes-de-France-_pageid39.html">🇫🇷 Villes de France</a>
+      <a class="btn" style="text-decoration:none;background:var(--accent2)" target="_blank" rel="noopener" href="https://www.jeux-geographiques.com/jeux-en-ligne-Jeu-Villes-du-Monde-_pageid47.html">🌍 Villes du monde</a>
+    </div>
+    <p class="muted" style="margin-bottom:6px">Repère au minimum : Paris, Lyon, Marseille, Lille, Toulouse, Bordeaux, Nantes, Strasbourg, Montpellier, Rennes, Grenoble, Nice. Puis, pour le monde : les grandes métropoles mondiales (New York, Londres, Tokyo, Shanghai…).</p>
+    <div class="btnrow"><button class="small" id="jeuFr">J’ai fait le jeu France</button><button class="small orange" id="jeuMonde">J’ai fait le jeu Monde</button></div>
+  </div>
+  <div id="casMenu" class="grid2"></div>
+  <div id="casZone" style="margin-top:14px"></div>
+</section>
+
+<!-- ========== METHODE ========== -->
+<section class="view" id="v-methode">
+  <h2>🧭 Méthode du jour J</h2>
+  <p class="muted">On ne sait pas quelle forme aura le contrôle. Voici quoi faire dans chacun des trois cas. Le plus probable est le premier.</p>
+  <div id="methodeZone"></div>
+</section>
+
+<!-- ========== IA ========== -->
+<section class="view" id="v-ia">
+  <h2>🤖 Travailler avec une IA</h2>
+  <div class="card warm">
+    <b>La règle d’or</b>
+    <p style="margin:.4em 0 0">L’IA est un <b>entraîneur</b>, pas un rédacteur. Les prompts ci-dessous lui interdisent d’écrire à ta place : elle te pose des questions, elle repère tes paraphrases, elle te corrige. Le jour du contrôle, tu seras seul avec ta copie, c’est donc toi qui dois écrire.</p>
+  </div>
+  <div id="iaZone"></div>
+</section>
+
+<!-- ========== BADGES ========== -->
+<section class="view" id="v-badges">
+  <h2>🏅 Mes badges</h2>
+  <p class="muted" id="badgeIntro"></p>
+  <div class="badges" id="badgeGrid"></div>
+  <div class="card" style="margin-top:16px">
+    <b>Recommencer à zéro</b>
+    <p class="muted">Efface les points, les badges et les cases cochées sur ce téléphone.</p>
+    <button class="small ghost" id="resetAll">Tout effacer</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom" id="nav">
+  <button data-go="home" class="on"><span class="i">🏠</span>Accueil</button>
+  <button data-go="plan"><span class="i">📅</span>Planning</button>
+  <button data-go="atelier"><span class="i">✍️</span>Atelier</button>
+  <button data-go="cas"><span class="i">🏙️</span>Cas</button>
+  <button data-go="quiz"><span class="i">🎯</span>Quiz</button>
+  <button data-go="badges"><span class="i">🏅</span>Badges</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><div class="e" id="mE"></div><h3 id="mT" style="margin:.3em 0"></h3><p id="mD" class="muted"></p><button id="mOk">Trop bien</button></div></div>
+
+<script>
+/* ==========================================================
+   Typographie française : espace insécable avant : ; ! ?
+   et à l'intérieur des guillemets « »
+   ========================================================== */
+const NB = " ";
+function typo(s){
+  if(typeof s!=="string") return s;
+  return s
+    .replace(/ ([:;!?»])/g, NB+"$1")
+    .replace(/« /g, "«"+NB)
+    .replace(/([^\s >(])([;!?»])(?=[\s<]|$)/g, (m,a,b)=> b==="»" ? a+NB+b : a+NB+b)
+    .replace(/«([^\s ])/g, "«"+NB+"$1");
+}
+function typoDom(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentNode&&n.parentNode.nodeName;
+    return (p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
+}
+const $=s=>document.querySelector(s);
+function html(el,s){el.innerHTML=s;typoDom(el);}
+
+/* ==========================================================
+   État sauvegardé (localStorage, avec repli en mémoire)
+   ========================================================== */
+const KEY="martin-geo-metropoles-v1";
+let S={xp:0,badges:{},plan:{},notions:{},quiz:{},atelier:{},cas:{},prompts:0,para:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const LEVELS=[[0,"Niveau 1 · Débutant"],[60,"Niveau 2 · Explorateur"],[150,"Niveau 3 · Cartographe"],[280,"Niveau 4 · Géographe"],[450,"Niveau 5 · Expert des métropoles"]];
+function lvl(){let i=0;LEVELS.forEach((l,k)=>{if(S.xp>=l[0])i=k;});return i;}
+function renderXP(){
+  const i=lvl();$("#xpVal").textContent=S.xp;$("#lvlName").textContent=LEVELS[i][1].split(" · ")[0];
+  const a=LEVELS[i][0],b=LEVELS[i+1]?LEVELS[i+1][0]:a+200;
+  $("#xpFill").style.width=Math.min(100,(S.xp-a)/(b-a)*100)+"%";
+}
+const CHEERS=["Bien joué, continue comme ça !","Encore un pas vers mercredi.","Ça rentre !","Tu progresses, ça se voit.","Solide. On enchaîne ?","Voilà une explication, pas une paraphrase !","Ton prof va voir la différence.","Une case de plus, bravo."];
+function addXP(n,msg){
+  const before=lvl();S.xp+=n;save();renderXP();
+  toast((msg||CHEERS[Math.floor(Math.random()*CHEERS.length)])+"  +"+n+" pts");
+  if(lvl()>before) setTimeout(()=>modal("⭐","Niveau supérieur !","Tu passes "+LEVELS[lvl()][1]+". Continue !"),900);
+  checkBadges();
+}
+let tT;function toast(m){const t=$("#toast");t.textContent=typo(m);t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),2600);}
+function modal(e,t,d){$("#mE").textContent=e;$("#mT").textContent=typo(t);$("#mD").textContent=typo(d);$("#modal").classList.add("show");}
+$("#mOk").onclick=()=>$("#modal").classList.remove("show");
+
+/* ==========================================================
+   Navigation
+   ========================================================== */
+function go(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  $("#v-"+v).classList.add("active");
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
+  window.scrollTo(0,0);
+  if(v==="badges")renderBadges();
+  if(v==="home")renderHome();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(b.tagName==="A")e.preventDefault();go(b.dataset.go);}});
+
+/* ==========================================================
+   PLANNING
+   ========================================================== */
+const EXAM=new Date(2026,11,16);
+const PLAN=[
+ {date:new Date(2026,11,10),lab:"Jeu 10",short:"Comprendre ce qui n’a pas marché",
+  tasks:[["Atelier, étape 1 : paraphrase ou explication ? (7 phrases)","atelier"],["Atelier, étape 2 : remettre la pyramide dans l’ordre","atelier"]],
+  long:null},
+ {date:new Date(2026,11,11),lab:"Ven 11",short:"Les notions de base",
+  tasks:[["Notions : retourner toutes les cartes une fois","notions"],["Quiz 1 « Les mots du chapitre »","quiz"],["Jeu en ligne : placer les villes de France sur la carte (5 min)","cas"]],
+  long:null},
+ {date:new Date(2026,11,12),lab:"Sam 12",short:"Lire une série de cartes",
+  tasks:[["Méthode du jour J : lire la partie « Étude de cas »","methode"],["Étude de cas Bordeaux : carte d’identité + questions 1 à 3","cas"]],
+  long:["Séance longue (1 h) : finir Bordeaux, rédiger le paragraphe, le faire vérifier avec le prompt IA n° 2","cas"]},
+ {date:new Date(2026,11,13),lab:"Dim 13",short:"Expliquer, pas répéter",
+  tasks:[["Atelier, étapes 3 et 4 : l’erreur de contexte + réécrire un paragraphe","atelier"],["Notions : les cartes « à revoir »","notions"]],
+  long:["Séance longue (1 h) : étude de cas Nantes complète, puis quiz 2 « Mesurer la ville »","cas"]},
+ {date:new Date(2026,11,14),lab:"Lun 14",short:"Transférer à la géographie",
+  tasks:[["Atelier, étape 5 : la pyramide appliquée à une carte","atelier"],["Étude de cas Toulouse : questions + paragraphe","cas"]],
+  long:["Séance longue (1 h) : étude de cas Grenoble + entraînement oral avec le prompt IA n° 3","cas"]},
+ {date:new Date(2026,11,15),lab:"Mar 15",short:"Dernière ligne droite",
+  tasks:[["Quiz 3 « Les étapes d’une métropole »","quiz"],["Relire la page « Méthode du jour J » et la fiche-réflexes","methode"]],
+  long:null}
+];
+function planKey(d,i){return d+"-"+i;}
+function renderPlan(){
+  const today=new Date();today.setHours(0,0,0,0);
+  let h="";
+  PLAN.forEach((p,d)=>{
+    const isT=p.date.getTime()===today.getTime();
+    h+=`<div class="card"><div class="day"><div class="d ${isT?"today":""}">${p.lab}${isT?"<br>aujourd’hui":""}</div><div style="flex:1"><b>${p.short}</b><span class="tag" style="margin-left:6px">15 min</span>`;
+    p.tasks.forEach((t,i)=>{const k=planKey(d,i),on=S.plan[k];
+      h+=`<label class="check ${on?"done":""}"><input type="checkbox" data-pk="${k}" ${on?"checked":""}><span>${t[0]} <a href="#" data-go="${t[1]}" class="muted">→ y aller</a></span></label>`;});
+    if(p.long){const k=planKey(d,"L"),on=S.plan[k];
+      h+=`<label class="check ${on?"done":""}"><input type="checkbox" data-pk="${k}" ${on?"checked":""}><span><span class="tag o">bonus</span>${p.long[0]} <a href="#" data-go="${p.long[1]}" class="muted">→ y aller</a></span></label>`;}
+    h+=`</div></div></div>`;
+  });
+  h+=`<div class="card warm"><b>Mercredi 16 : le contrôle.</b><p class="muted" style="margin:.3em 0 0">La veille au soir, pas de révision lourde : relis la fiche-réflexes de la page « Méthode », prépare ta trousse et dors. Le sommeil fixe ce que tu as appris.</p></div>`;
+  html($("#planList"),h);
+  document.querySelectorAll("[data-pk]").forEach(cb=>cb.onchange=()=>{
+    const k=cb.dataset.pk;
+    if(cb.checked){S.plan[k]=1;addXP(k.endsWith("L")?20:10);}else{delete S.plan[k];save();}
+    renderPlan();checkBadges();
+  });
+  document.querySelectorAll("#planList a[data-go]").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+}
+
+/* ==========================================================
+   ATELIER : de la paraphrase à l'explication
+   ========================================================== */
+const SORT=[
+ {t:"« Louis Antoine Léon de Saint-Just explique l’importance de la séparation des pouvoirs en expliquant que sans cette séparation il n’y aurait pas de constitution. »",src:"ta copie",a:"P",
+  why:"C’est ta phrase. Elle redit la citation (« là où les pouvoirs ne seraient pas séparés, il n’y aurait pas de constitution ») sans rien ajouter."},
+ {t:"« Saint-Just reprend presque mot pour mot l’article 16 de la Déclaration des droits de l’homme et du citoyen d’août 1789, inspiré de Montesquieu. »",src:"version corrigée",a:"E",
+  why:"Explication : elle apporte une connaissance que le texte ne donne pas (la DDHC, Montesquieu)."},
+ {t:"« L’auteur qui défend une constitution justifie le mode de suffrage en disant que le principe de la démocratie française est d’accepter les lois et le droit de suffrage. »",src:"ta copie",a:"P",
+  why:"C’est encore ta copie, et c’est la phrase du texte recopiée. D’où le « Non plus » de ton prof."},
+ {t:"« Saint-Just présente ce suffrage comme égalitaire, mais la Constitution de 1791 réserve le vote aux citoyens actifs qui paient un impôt : c’est un suffrage censitaire. »",src:"version corrigée",a:"E",
+  why:"Explication, et même critique : on confronte le texte à ce qu’on sait (citoyens actifs et passifs, suffrage censitaire)."},
+ {t:"« Ainsi, en 1790, Saint-Just défend une monarchie constitutionnelle fondée sur l’équilibre des pouvoirs. »",src:"version corrigée",a:"I",
+  why:"C’est l’idée principale : la phrase qui répond à la question posée et ferme le paragraphe. Ta copie n’en avait pas, d’où le « Donc ? »."},
+ {t:"« Sur la carte de 1950, la ville s’étend. »",src:"exemple de géographie",a:"P",
+  why:"C’est de la description pure, l’équivalent géographique de la paraphrase : on dit ce qu’on voit, sans dire pourquoi."},
+ {t:"« Entre 1950 et 1975, des grands ensembles sont construits en banlieue pour loger les ruraux venus travailler en ville avec l’exode rural. »",src:"exemple de géographie",a:"E",
+  why:"Explication : on donne la cause (exode rural, besoin de logements) de ce qu’on voit sur la carte."}
+];
+const PYR=[
+ {k:"C",t:"Saint-Just affirme qu’« il fallait que ni le peuple, ni le corps législatif, ni le monarque ne prissent un ascendant tyrannique »."},
+ {k:"E",t:"Il défend donc un équilibre entre le roi, qui garde le pouvoir exécutif, et une Assemblée élue qui vote les lois : c’est ce que prévoit la Constitution de 1791, en préparation quand il écrit."},
+ {k:"I",t:"Pour Saint-Just, en 1790, séparer et équilibrer les pouvoirs est le moyen d’empêcher le retour du despotisme."}
+];
+function renderAtelier(){
+  let h="";
+  // Étape 1
+  h+=`<div class="card"><h3 style="margin-top:0">Étape 1 · Paraphrase, explication ou idée ? <span class="tag">${S.atelier.s1!=null?S.atelier.s1+"/7":"7 phrases"}</span></h3>
+  <p class="muted">Pour chaque phrase, choisis : <b>P</b> = paraphrase ou simple description, <b>E</b> = explication, <b>I</b> = idée principale. Certaines viennent de ta copie.</p><div id="sortZone"></div></div>`;
+  // Étape 2
+  h+=`<div class="card"><h3 style="margin-top:0">Étape 2 · Reconstruire la pyramide ${S.atelier.s2?"<span class=\"tag\">réussi ✔</span>":""}</h3>
+  <p class="muted">Touche les trois phrases dans l’ordre : d’abord la <b>citation</b>, puis l’<b>explication</b>, puis l’<b>idée principale</b>.</p><div id="pyrZone"></div></div>`;
+  // Étape 3
+  h+=`<div class="card"><h3 style="margin-top:0">Étape 3 · Le contexte qui tombe à côté ${S.atelier.s3?"<span class=\"tag\">réussi ✔</span>":""}</h3>
+  <p>Dans ton premier paragraphe, tu as écrit :</p>
+  <div class="copie">« En 1791 c’est le début de la Constitution puis ensuite le début de la dictature de Robespierre avec la loi des suspects qui permet d’arrêter n’importe qui. Il justifie et explique cela à travers ce passage… »</div>
+  <p><b>Pourquoi ton prof a-t-il écrit « Tu confonds deux notions différentes » ?</b></p><div id="ctxZone"></div></div>`;
+  // Étape 4
+  h+=`<div class="card"><h3 style="margin-top:0">Étape 4 · Réécrire ton premier paragraphe ${S.atelier.s4?"<span class=\"tag\">fait ✔</span>":""}</h3>
+  <p>Réécris ton paragraphe sur la séparation des pouvoirs avec la pyramide : <b>citation courte → explication avec une connaissance → idée principale</b>. Interdit : « en expliquant que ».</p>
+  <details><summary>Coup de pouce : les connaissances utiles</summary><ul class="list-tight">
+  <li>Article 16 de la DDHC (26 août 1789) : une société sans séparation des pouvoirs « n’a point de Constitution ».</li>
+  <li>Montesquieu, <i>De l’esprit des lois</i> (1748) : « le pouvoir arrête le pouvoir ».</li>
+  <li>Quand Saint-Just écrit (1790), l’Assemblée constituante rédige la Constitution achevée en septembre 1791 : monarchie constitutionnelle, le roi exécute, l’Assemblée législative vote les lois.</li></ul></details>
+  <textarea id="para" placeholder="Saint-Just justifie d’abord la séparation des pouvoirs. Il écrit que…">${S.atelier.para||""}</textarea>
+  <div class="btnrow"><button id="paraSave">J’ai fini, montrer un modèle</button></div>
+  <div id="paraModel" class="${S.atelier.s4?"":"hidden"}">
+   <div class="fb good" style="margin-top:12px"><b>Un modèle possible (pas le seul !)</b><br>
+   Saint-Just justifie d’abord la séparation des pouvoirs. Il rappelle que « là où les pouvoirs ne seraient pas séparés, il n’y aurait pas de constitution ». Il reprend ici l’article 16 de la Déclaration des droits de l’homme et du citoyen d’août 1789, lui-même inspiré de Montesquieu : pour éviter la tyrannie, celui qui fait les lois ne doit pas être celui qui les applique. C’est ce que prévoit la Constitution que l’Assemblée constituante est en train de rédiger : une Assemblée élue vote les lois, le roi conserve le pouvoir exécutif. Ainsi, en 1790, Saint-Just défend une monarchie constitutionnelle où la séparation des pouvoirs protège la liberté.</div>
+   <p><b>Compare :</b> as-tu une citation <b>courte</b> ? Une connaissance qui n’est <b>pas</b> dans le texte ? Une phrase finale qui commence par « Ainsi » ou « Donc » ? Pour une vraie correction, utilise le <a href="#" data-go="ia">prompt IA n° 1</a>.</p>
+  </div></div>`;
+  // Étape 5
+  h+=`<div class="card"><h3 style="margin-top:0">Étape 5 · La même pyramide en géographie ${S.atelier.s5?"<span class=\"tag\">réussi ✔</span>":""}</h3>
+  <p>En géographie, la « citation » devient <b>ce que tu observes</b> sur un document (en le nommant : « le document 2 montre… »). Voici trois phrases sur Lyon. Laquelle manque pour faire un vrai paragraphe ?</p>
+  <div class="copie">1. « Le document 3, une carte de 1950, montre que Rillieux et Crépieux sont encore des villages entourés de champs. »<br>2. « Le document 4 montre qu’en 2026 tout le plateau est urbanisé. »</div>
+  <div id="geoZone"></div></div>`;
+  html($("#atelierSteps"),h);
+
+  // Étape 1 logique
+  const sz=$("#sortZone");let sh="";
+  SORT.forEach((s,i)=>{sh+=`<div style="margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--line)"><span class="tag o">${s.src}</span><div style="margin:4px 0">${s.t}</div>
+   <div class="btnrow" style="margin-top:4px">${["P","E","I"].map(c=>`<button class="small ghost" data-s="${i}" data-c="${c}">${c}</button>`).join("")}</div><div id="sfb${i}"></div></div>`;});
+  html(sz,sh);
+  let s1={};
+  sz.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s;if(s1[i]!=null)return;
+    const ok=b.dataset.c===SORT[i].a;s1[i]=ok;
+    b.style.background=ok?"var(--ok)":"var(--ko)";b.style.color="#fff";b.style.borderColor="transparent";
+    const lab={P:"paraphrase / description",E:"explication",I:"idée principale"}[SORT[i].a];
+    html($("#sfb"+i),`<div class="fb ${ok?"good":"bad"}">${ok?"Oui !":"Non, c’est : "+lab+"."} ${SORT[i].why}</div>`);
+    if(Object.keys(s1).length===SORT.length){
+      const sc=Object.values(s1).filter(x=>x).length;const first=S.atelier.s1==null;
+      S.atelier.s1=Math.max(S.atelier.s1||0,sc);save();
+      addXP(first?sc*3:5, sc>=6?"Détecteur de paraphrase activé !":"Pas mal. Relis les explications et recommence demain.");
+    }
+  });
+
+  // Étape 2 logique
+  let order=[];const shuffled=[...PYR].sort(()=>Math.random()-.5);
+  function drawPyr(){
+    let ph="";shuffled.forEach((p,i)=>{const used=order.includes(p.k);ph+=`<div class="pill ${used?"used":""}" data-pi="${i}" style="display:block;border-radius:10px">${p.t}</div>`;});
+    ph+=`<div class="slot"><b>Ton ordre :</b> ${order.map(k=>({C:"Citation",E:"Explication",I:"Idée"})[k]).join(" → ")||"…"}</div><div id="pyrFb"></div>`;
+    html($("#pyrZone"),ph);
+    $("#pyrZone").querySelectorAll("[data-pi]").forEach(el=>el.onclick=()=>{
+      order.push(shuffled[+el.dataset.pi].k);
+      if(order.length===3){
+        const ok=order.join("")==="CEI";
+        drawPyr();
+        html($("#pyrFb"),`<div class="fb ${ok?"good":"bad"}">${ok?"Parfait : citation, explication, idée. C’est exactement ta pyramide.":"Pas tout à fait. La citation est entre guillemets, l’explication apporte une connaissance (la Constitution de 1791), l’idée conclut."} <button class="small ghost" id="pyrAgain">Recommencer</button></div>`);
+        $("#pyrAgain").onclick=()=>{order=[];drawPyr();};
+        if(ok&&!S.atelier.s2){S.atelier.s2=1;save();addXP(15,"Architecte de paragraphe !");}
+      } else drawPyr();
+    });
+  }
+  drawPyr();
+
+  // Étape 3
+  mcq($("#ctxZone"),{
+    o:["Parce que Saint-Just n’a jamais été membre du Comité de salut public.",
+       "Parce que la séparation des pouvoirs (que défend le texte en 1790) est le contraire de la concentration des pouvoirs de 1793-1794 (gouvernement révolutionnaire, loi des suspects).",
+       "Parce que la loi des suspects date de 1791."],
+    a:1,
+    ok:"Exactement. Le texte de 1790 défend l’équilibre des pouvoirs. En 1793-1794, Saint-Just participe au contraire à un gouvernement qui concentre les pouvoirs. Le texte ne « justifie » donc pas la Terreur : c’est l’<b>évolution</b> de l’auteur, à garder pour la conclusion ou l’ouverture, comme le demandait la consigne. Ta copie l’avait presque vu, d’où le « Donc ? » : il fallait écrire cette contradiction.",
+    ko:"Non. Relis : le problème n’est pas une date, c’est que tu attribues au texte une idée qui est son contraire.",
+    on:()=>{if(!S.atelier.s3){S.atelier.s3=1;save();addXP(10,"Bien vu : le contexte doit éclairer le texte, pas le contredire.");}}
+  });
+
+  // Étape 4
+  $("#paraSave").onclick=()=>{
+    const v=$("#para").value.trim();S.atelier.para=v;
+    if(v.length<250){toast("Écris au moins 4 ou 5 phrases avant de voir le modèle.");save();return;}
+    const bad=/en expliquant que/i.test(v);
+    $("#paraModel").classList.remove("hidden");
+    if(!S.atelier.s4){S.atelier.s4=1;S.para++;save();addXP(25,bad?"Fait ! Mais il reste un « en expliquant que »… chasse-le.":"Paragraphe écrit sans « en expliquant que » !");}
+    else save();
+  };
+  $("#para").addEventListener("input",()=>{S.atelier.para=$("#para").value;save();});
+
+  // Étape 5
+  mcq($("#geoZone"),{
+    o:["Une 3e description : « Le document 5 montre que Lyon a beaucoup d’habitants. »",
+       "L’explication et l’idée : « Entre les deux, ces villages ont été absorbés par l’étalement de l’agglomération lyonnaise : grands ensembles des années 1960-1970 puis lotissements. Ainsi, d’anciens villages sont devenus une banlieue de Lyon. »",
+       "Une citation du cours sur la définition d’une unité urbaine."],
+    a:1,
+    ok:"Oui : décrire (doc 3 et doc 4) puis <b>expliquer</b> (étalement, grands ensembles) puis conclure par l’<b>idée</b> (Ainsi…). C’est la même pyramide qu’en histoire.",
+    ko:"Non : ajouter une description de plus, c’est rester à l’étage du bas. Il manque le « pourquoi » et le « donc ».",
+    on:()=>{if(!S.atelier.s5){S.atelier.s5=1;save();addXP(15,"Pyramide transférée en géographie !");}}
+  });
+}
+
+/* Petit moteur QCM réutilisable */
+function mcq(zone,q){
+  let h="";q.o.forEach((o,i)=>h+=`<button class="opt" data-o="${i}">${o}</button>`);h+=`<div class="qfb"></div>`;
+  html(zone,h);let done=false;
+  zone.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const i=+b.dataset.o,ok=i===q.a;
+    b.classList.add(ok?"good":"bad");if(!ok)zone.querySelector(`[data-o="${q.a}"]`).classList.add("good");
+    html(zone.querySelector(".qfb"),`<div class="fb ${ok?"good":"bad"}">${ok?q.ok:q.ko}</div>`);
+    if(ok&&q.on)q.on();
+    if(!ok){const r=document.createElement("button");r.className="small ghost";r.textContent="Réessayer";r.style.marginTop="8px";r.onclick=()=>mcq(zone,q);zone.appendChild(r);}
+  });
+}
+
+/* ==========================================================
+   NOTIONS (cartes à retourner)
+   ========================================================== */
+const CARDS=[
+ ["Espace / territoire","Un <b>espace</b> est une étendue définie par la géographie. Un <b>territoire</b> est un espace <b>approprié</b> par des humains (qui l’habitent, le gèrent, s’y identifient)."],
+ ["Site d’une ville","Le lieu précis où la ville s’est installée. Lyon : la confluence du Rhône et de la Saône, la presqu’île."],
+ ["Ville ≠ commune","La <b>commune</b> est une unité administrative et politique (la plus petite de France). La <b>ville</b> déborde souvent largement des limites de sa commune."],
+ ["Unité urbaine (INSEE)","Une commune ou un groupe de communes avec un <b>bâti continu</b> (pas de coupure de plus de 200 m entre deux constructions) et au moins <b>2 000 habitants</b>. C’est l’agglomération."],
+ ["Commune-centre","La commune qui donne son nom à l’agglomération (Lyon, Bordeaux…). Elle concentre souvent les fonctions de commandement."],
+ ["Banlieue","Les communes urbanisées autour de la commune-centre, en continuité du bâti. Lyon : Villeurbanne, Vénissieux, Rillieux-la-Pape…"],
+ ["Pôle","La partie de l’aire d’attraction qui concentre la <b>population</b> et surtout les <b>emplois</b> : la commune-centre et sa proche banlieue."],
+ ["Couronne","Les communes autour du pôle dont une partie des actifs (au moins 15 %) va travailler dans le pôle."],
+ ["Aire d’attraction des villes","Zonage INSEE de 2020 : un <b>pôle</b> + sa <b>couronne</b>. Il mesure l’<b>influence</b> d’une ville sur les communes autour, en termes d’emplois. Exemple : l’aire de Lyon, environ 2,3 millions d’habitants."],
+ ["Migrations pendulaires","Les trajets quotidiens <b>domicile-travail</b> entre la couronne (où l’on habite) et le pôle (où l’on travaille)."],
+ ["Exode rural","Le départ des habitants des campagnes vers les villes, massif aux XIXe siècle et au milieu du XXe siècle. Il fait grossir les villes."],
+ ["Grands ensembles","Grands immeubles de logements sociaux (HLM) construits surtout entre 1955 et 1975 en banlieue, pour loger vite une population en forte hausse. Exemple : Rillieux-la-Pape."],
+ ["Périurbanisation","L’urbanisation des espaces <b>ruraux</b> autour des grandes villes : des citadins s’installent en maison individuelle à la campagne mais continuent de travailler en ville. Exemple : Ambérieu-en-Bugey pour Lyon."],
+ ["Étalement urbain","L’extension de la surface urbanisée, plus rapide que la population. Conséquences : artificialisation des sols, dépendance à la voiture."],
+ ["Désindustrialisation","Le recul de l’emploi industriel (usines fermées, délocalisées à l’étranger). Il laisse des <b>friches</b>."],
+ ["Tertiarisation","La part croissante des <b>services</b> dans l’économie : environ 76 % des emplois en France. Les emplois qualifiés se concentrent dans les grandes villes."],
+ ["Métropolisation","La concentration des <b>populations</b>, des <b>emplois qualifiés</b>, des <b>richesses</b> et des <b>fonctions de commandement</b> dans les plus grandes villes, connectées entre elles et au monde."],
+ ["Métropole (deux sens)","1) En géographie : une grande ville qui commande un territoire et se connecte au monde. 2) En droit : une intercommunalité créée par la loi (Bordeaux Métropole, Nantes Métropole…). Ne pas confondre !"],
+ ["Gentrification","L’arrivée de catégories sociales <b>aisées</b> dans un quartier populaire, souvent central et rénové. Les prix montent, les habitants modestes partent. Exemple : la Croix-Rousse à Lyon."],
+ ["Friche et reconversion","Une <b>friche</b> est un espace abandonné (usine, port, gare). La <b>reconversion</b> lui donne un nouvel usage : bureaux, logements, culture. Exemples : Confluence à Lyon, île de Nantes."],
+ ["Densification","Augmenter le nombre d’habitants ou de logements sur une même surface : construire sur les friches, en hauteur. C’est l’inverse de l’étalement."],
+ ["Fragmentation socio-spatiale","Les quartiers d’une métropole se séparent selon les revenus : quartiers aisés, quartiers populaires, espaces périurbains."],
+ ["Lyon : l’évolution de la commune","Environ 293 000 habitants en 1856, 580 000 en 1931. Chute à environ 413 000 en 1982 (départ vers la banlieue et le périurbain). Remonte à environ 520 000 aujourd’hui (retour en ville, cadres, gentrification)."],
+ ["Les 3 grandes étapes (modèle Lyon)","1) <b>Avant 1950</b> : ville compacte, autour du site, industrialisation au XIXe siècle. 2) <b>1950-1980</b> : explosion urbaine, banlieues, grands ensembles. 3) <b>Depuis 1980</b> : désindustrialisation, tertiarisation, métropolisation, périurbanisation, gentrification."],
+ ["Technopole","Un espace qui rassemble entreprises de haute technologie, universités et centres de recherche. Exemples : Inovallée près de Grenoble, l’aéronautique à Toulouse."]
+];
+let deck=[],cur=null;
+function buildDeck(){deck=CARDS.map((c,i)=>i).filter(i=>!S.notions[i]);deck.sort(()=>Math.random()-.5);}
+function renderNotions(){
+  $("#ntotal").textContent=CARDS.length;
+  const n=Object.keys(S.notions).length;$("#ncount").textContent=n;$("#nprog").style.width=(n/CARDS.length*100)+"%";
+  $("#flip").classList.remove("turned");
+  if(!deck.length)buildDeck();
+  if(!deck.length){html($("#ffront"),"🎉 Toutes les notions sont sues !");html($("#fback"),"Touche « Remélanger » pour t’interroger à nouveau.");cur=null;return;}
+  cur=deck[0];
+  setTimeout(()=>{html($("#ffront"),"<div>"+CARDS[cur][0]+"</div><div class='muted' style='font-weight:400;font-size:.85rem;margin-top:10px'>touche pour retourner</div>");html($("#fback"),"<div>"+CARDS[cur][1]+"</div>");},cur===null?0:200);
+}
+$("#flip").onclick=()=>$("#flip").classList.toggle("turned");
+$("#nyes").onclick=()=>{if(cur===null)return;if(!$("#flip").classList.contains("turned")){toast("Retourne d’abord la carte pour vérifier !");return;}
+  S.notions[cur]=1;deck.shift();save();addXP(2,Object.keys(S.notions).length%5===0?"Encore 5 notions dans la poche !":"Je savais ✔");renderNotions();};
+$("#nno").onclick=()=>{if(cur===null)return;const c=deck.shift();deck.splice(Math.min(3,deck.length),0,c);renderNotions();};
+$("#nreset").onclick=()=>{S.notions={};save();buildDeck();renderNotions();};
+
+/* ==========================================================
+   QUIZ
+   ========================================================== */
+const QUIZ=[
+ {id:"q1",t:"Quiz 1 · Les mots du chapitre",qs:[
+  ["Qu’est-ce qu’une unité urbaine pour l’INSEE ?",["Une commune de plus de 10 000 habitants","Un ensemble de communes au bâti continu (pas de coupure de plus de 200 m) d’au moins 2 000 habitants","L’ensemble des communes d’où l’on va travailler en ville"],1,"C’est le critère du bâti continu. La 3e réponse correspond plutôt à l’aire d’attraction."],
+  ["Des cadres s’installent dans un ancien quartier ouvrier rénové et les loyers augmentent. C’est…",["la périurbanisation","la gentrification","la désindustrialisation"],1,"Gentrification : un quartier populaire « s’embourgeoise »."],
+  ["Une famille qui travaille à Lyon achète une maison dans un village de l’Ain, à 40 km. C’est…",["la périurbanisation","l’exode rural","la gentrification"],0,"Périurbanisation : des citadins s’installent dans des communes rurales autour de la ville, sans quitter leur emploi en ville."],
+  ["Les trajets quotidiens entre le domicile et le travail s’appellent…",["les migrations pendulaires","l’exode urbain","les flux de métropolisation"],0,"Pendulaires, comme un pendule : aller le matin, retour le soir."],
+  ["Les grands ensembles ont surtout été construits…",["entre 1850 et 1900","entre 1955 et 1975","depuis 2000"],1,"Pendant les Trente Glorieuses, pour loger rapidement les nouveaux urbains."],
+  ["La métropolisation, c’est…",["la création des intercommunalités appelées « métropoles »","la concentration des hommes, des emplois qualifiés, des richesses et du pouvoir dans les plus grandes villes","le départ des habitants des villes vers la campagne"],1,"Attention à ne pas confondre avec le sens juridique du mot « métropole »."],
+  ["Les usines ferment et le quartier se remplit de bureaux et de commerces. Ce sont…",["désindustrialisation et tertiarisation","industrialisation et périurbanisation","gentrification et exode rural"],0,"Exemple dans tes notes : la Part-Dieu à Lyon, ancienne gare de marchandises et casernes devenues centre d’affaires et centre commercial."]
+ ]},
+ {id:"q2",t:"Quiz 2 · Mesurer la ville (chiffres INSEE)",qs:[
+  ["Pourquoi la commune n’est-elle pas un bon outil pour mesurer une ville ?",["Parce que ses limites ne correspondent pas à l’étendue réelle de la ville","Parce que l’INSEE ne compte pas les habitants par commune","Parce que les communes changent de nom tous les ans"],0,"La ville déborde largement de sa commune-centre : il faut d’autres outils (unité urbaine, aire d’attraction)."],
+  ["Aire d’attraction de Toulouse en 2020 : environ…",["470 000 habitants","1,5 million d’habitants","3 millions d’habitants"],1,"Environ 1,47 million (527 communes) alors que la commune de Toulouse n’a qu’environ 515 000 habitants."],
+  ["La commune de Bordeaux avait environ 223 000 habitants en 1975, 208 000 en 1990 et 268 000 en 2023. Comment l’expliquer ?",["Une épidémie puis un baby-boom","Un départ vers la banlieue et le périurbain, puis un retour en ville lié à la rénovation et à la métropolisation","Des changements de limites de la commune"],1,"C’est la même courbe que Lyon (chute jusqu’en 1982, puis remontée)."],
+  ["L’aire d’attraction de Toulouse compte 527 communes, celle de Nantes 116. Que peut-on en déduire ?",["L’influence de Toulouse s’étend sur un espace beaucoup plus vaste, avec un fort étalement","Nantes est plus peuplée que Toulouse","Toulouse a plus de banlieues HLM"],0,"Beaucoup de communes = une couronne très étendue, souvent peu dense : l’étalement urbain toulousain est très fort."],
+  ["La commune de Grenoble avait environ 166 000 habitants en 1975 et environ 156 000 aujourd’hui, alors que son aire d’attraction dépasse 700 000 habitants. Où se fait la croissance ?",["Dans la commune-centre","Dans la banlieue et les couronnes (vallées du Grésivaudan, Voironnais…)","Nulle part, l’aire perd des habitants"],1,"La commune-centre, coincée entre les montagnes, ne grandit plus. La croissance se fait autour."],
+  ["Le pôle d’une aire d’attraction, c’est…",["l’ensemble des communes rurales","la zone qui concentre population et emplois","la mairie de la commune-centre"],1,"Pôle + couronne = aire d’attraction."]
+ ]},
+ {id:"q3",t:"Quiz 3 · Les étapes d’une métropole",qs:[
+  ["Sur une carte d’état-major (vers 1820-1866), une grande ville apparaît plutôt…",["compacte, autour de son site historique, entourée de campagnes et de villages","étendue sur 50 km avec des autoroutes","sans aucun lien avec le fleuve"],0,"Avant 1950, la ville est encore resserrée autour de son site (fleuve, confluence, port)."],
+  ["Qu’apporte le chemin de fer au XIXe siècle aux villes ?",["L’industrialisation et une première extension (gares, usines, quartiers ouvriers)","La périurbanisation","La tertiarisation"],0,"Comme à Lyon avec l’arrivée de la voie ferrée et les industries de la rive gauche."],
+  ["Entre une carte de 1950 et une carte actuelle, les villages autour de la ville ont été rattrapés par le bâti. Le mot juste est…",["l’étalement urbain","la gentrification","l’exode rural"],0,"La tache urbaine s’étale et absorbe les villages, qui deviennent banlieue ou périurbain."],
+  ["Nantes : les chantiers navals ferment en 1987, l’île de Nantes est ensuite réaménagée (logements, culture, Machines de l’île). C’est un exemple de…",["reconversion d’une friche industrielle","périurbanisation","grand ensemble"],0,"Désindustrialisation, puis reconversion : comme Confluence à Lyon."],
+  ["Toulouse doit sa croissance depuis 1950 surtout…",["à l’aéronautique et au spatial (Airbus, CNES), une métropole de haute technologie","au textile","au vin"],0,"Décentralisation d’activités, Concorde, Airbus à Blagnac et Colomiers, le CNES : une métropole technopolitaine."],
+  ["Bordeaux : tramway (2003), quais réaménagés, ligne à grande vitesse mettant Paris à environ 2 h (2017), quartier Euratlantique. Ces aménagements montrent…",["une métropolisation : la ville se connecte, se rénove et attire","une désindustrialisation","un exode rural"],0,"Rendre la ville attractive et connectée : un signe typique de métropolisation."],
+  ["Dans une étude de cas, la meilleure conclusion est…",["« Ainsi, comme Lyon, cette ville est passée d’une ville compacte à une métropole étalée, connectée et inégale. »","« On voit que la ville a changé. »","« En conclusion, je n’ai pas tout compris. »"],0,"La conclusion répond à la question en reprenant les étapes, et peut ouvrir (ici sur la comparaison avec Lyon)."]
+ ]}
+];
+function renderQuizMenu(){
+  let h="";QUIZ.forEach((q,i)=>{const best=S.quiz[q.id];h+=`<div class="card"><b>${q.t}</b> <span class="tag">${q.qs.length} questions</span>${best!=null?`<span class="tag o">meilleur : ${best}/${q.qs.length}</span>`:""}<div class="btnrow"><button data-qz="${i}">${best!=null?"Refaire":"Commencer"}</button></div></div>`;});
+  html($("#quizMenu"),h);$("#quizZone").innerHTML="";
+  document.querySelectorAll("[data-qz]").forEach(b=>b.onclick=()=>runQuiz(+b.dataset.qz));
+}
+function runQuiz(n){
+  const Q=QUIZ[n];let k=0,score=0;$("#quizMenu").innerHTML="";
+  function step(){
+    if(k>=Q.qs.length){
+      const prev=S.quiz[Q.id];const first=prev==null;S.quiz[Q.id]=Math.max(prev||0,score);save();
+      const perfect=score===Q.qs.length;
+      html($("#quizZone"),`<div class="card ${perfect?"warm":""}"><h3 style="margin-top:0">${perfect?"🎯 Sans faute !":"Résultat"}</h3><p class="big">${score} / ${Q.qs.length}</p><p>${perfect?"Impressionnant. Tu peux passer à une étude de cas.":score>=Q.qs.length*0.6?"Bonne base. Relis les explications des erreurs, puis refais le quiz demain.":"Normal au début. Repasse par les cartes « Notions » puis retente."}</p><div class="btnrow"><button id="qBack">Retour aux quiz</button></div></div>`);
+      $("#qBack").onclick=renderQuizMenu;
+      addXP(first?score*3:Math.max(3,score),perfect?"Sans faute !":null);return;
+    }
+    const q=Q.qs[k];
+    html($("#quizZone"),`<div class="card"><span class="tag">${Q.t.split(" · ")[0]}</span> <span class="muted">question ${k+1} / ${Q.qs.length}</span><h3>${q[0]}</h3><div id="qz"></div><div class="btnrow hidden" id="qNext"><button>Suivant →</button></div></div>`);
+    const zone=$("#qz");let h="";q[1].forEach((o,i)=>h+=`<button class="opt" data-o="${i}">${o}</button>`);h+=`<div class="qfb"></div>`;html(zone,h);
+    zone.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(zone.dataset.done)return;zone.dataset.done=1;const i=+b.dataset.o,ok=i===q[2];if(ok)score++;
+      b.classList.add(ok?"good":"bad");zone.querySelector(`[data-o="${q[2]}"]`).classList.add("good");
+      html(zone.querySelector(".qfb"),`<div class="fb ${ok?"good":"bad"}">${ok?"Oui ! ":"Non. "}${q[3]}</div>`);
+      $("#qNext").classList.remove("hidden");
+    });
+    $("#qNext button").onclick=()=>{k++;step();window.scrollTo(0,0);};
+  }
+  step();
+}
+
+/* ==========================================================
+   ÉTUDES DE CAS
+   ========================================================== */
+function rlt(x,y){return `https://remonterletemps.ign.fr/comparer/basic?x=${x}&y=${y}&z=12&layer1=ORTHOIMAGERY.ORTHOPHOTOS&layer2=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&mode=doubleMap`;}
+const CAS=[
+ {id:"bdx",nom:"Bordeaux",e:"🍇",x:-0.5792,y:44.8378,
+  id_:[["Site","Sur la rive gauche de la Garonne, dans un méandre en forme de croissant (le « port de la Lune »), à environ 100 km de l’océan"],
+       ["Commune de Bordeaux","environ 223 000 hab. (1975) → 208 000 (1990) → 268 000 (2023)"],
+       ["Unité urbaine","environ 987 000 hab. (2019), 73 communes"],
+       ["Aire d’attraction","environ 1,38 million d’hab. (2020), 275 communes"]],
+  docs:[
+   ["Doc. 1 · Carte d’état-major (vers 1850)","La ville occupe la rive gauche, serrée autour du port et des quais. Un seul pont (le pont de pierre, 1822) relie la rive droite, où La Bastide n’est qu’un faubourg. Autour : vignes, marais, villages séparés (Mérignac, Pessac, Talence…)."],
+   ["Doc. 2 · Photo aérienne (vers 1950)","La ville a dépassé les boulevards. Sur la rive droite, des usines et des voies ferrées le long du fleuve. Mérignac, Talence, Bègles sont reliés au bâti de Bordeaux. Les vignes reculent."],
+   ["Doc. 3 · Carte actuelle","Une tache urbaine continue sur les deux rives, entourée par la rocade. Grands ensembles sur les hauteurs de la rive droite (Lormont, Cenon), quartier d’affaires de Mériadeck, campus de Talence-Pessac, zone aéronautique à Mérignac. De nouveaux quartiers sur d’anciennes friches (Bassins à flot, Euratlantique près de la gare). Au-delà : lotissements jusque dans le Médoc et l’Entre-deux-Mers."],
+   ["Doc. 4 · Données INSEE","Population de la commune : 223 000 (1975), 208 000 (1990), 268 000 (2023). Aire d’attraction : environ 1,38 million d’habitants, l’une des plus dynamiques de France (croissance de plus de 1 % par an entre 2007 et 2017)."]],
+  qs:[
+   ["Présente le site de Bordeaux et explique pourquoi la ville s’est installée là.","Bordeaux est sur la rive gauche de la Garonne, dans un méandre. Le fleuve, accessible aux navires depuis l’océan, en a fait un grand port de commerce (vin, produits coloniaux). La ville s’est donc développée autour du port et des quais."],
+   ["À partir des docs 1 et 2, décris et explique la première étape de l’extension (avant 1950).","La ville déborde de son centre et atteint les communes voisines (Talence, Bègles, Mérignac). Le chemin de fer et les industries s’installent, notamment sur la rive droite. C’est l’étape de l’industrialisation et de la première croissance urbaine."],
+   ["À partir des docs 2 et 3, décris et explique l’étape 1950-1980.","Le bâti s’étend fortement : grands ensembles de la rive droite (Lormont, Cenon), campus, rocade. Il fallait loger une population en forte hausse (exode rural, Trente Glorieuses) : c’est l’explosion des banlieues."],
+   ["Explique la courbe de la population de la commune (doc 4).","De 1975 à 1990, la commune perd des habitants : ils partent vers la banlieue et le périurbain (maisons individuelles). Depuis 1990, elle en regagne : centre rénové, tramway (2003), quais réaménagés, ligne à grande vitesse (2017), nouveaux quartiers. C’est la métropolisation, avec un risque de gentrification (hausse des prix)."],
+   ["Que montre l’écart entre la commune (268 000) et l’aire d’attraction (1,38 million) ?","L’essentiel de la population vit hors de la commune-centre : la ville réelle est bien plus grande que la commune. Beaucoup d’habitants de la couronne viennent travailler chaque jour dans le pôle (migrations pendulaires) : c’est la périurbanisation."]]
+ },
+ {id:"nts",nom:"Nantes",e:"🐘",x:-1.5536,y:47.2184,
+  id_:[["Site","Sur la Loire, à la confluence de l’Erdre, au fond de l’estuaire, à environ 50 km de l’océan"],
+       ["Commune de Nantes","environ 257 000 hab. (1975) → 241 000 (1982) → 270 000 (1999) → 325 000 (2022)"],
+       ["Unité urbaine","environ 664 000 hab. (2019), 22 communes"],
+       ["Aire d’attraction","environ 1,02 million d’hab. (2020), 116 communes"]],
+  docs:[
+   ["Doc. 1 · Carte d’état-major (vers 1850)","La ville est resserrée sur la rive nord de la Loire. Le fleuve est découpé en nombreux bras et îles. Des quais, des chantiers navals sur les îles. Autour : bocage et villages (Rezé, Saint-Herblain, Orvault…)."],
+   ["Doc. 2 · Photo aérienne (vers 1950)","Plusieurs bras de la Loire et de l’Erdre ont été comblés (années 1920-1940) : de grands boulevards les remplacent. Les chantiers navals et les usines (biscuiterie LU) occupent les bords du fleuve. La ville commence à rejoindre Rezé au sud."],
+   ["Doc. 3 · Carte actuelle","L’agglomération entoure largement la Loire et le périphérique. Grands ensembles en périphérie (Bellevue, Malakoff). Sur l’île de Nantes, les anciens chantiers sont devenus un quartier de logements, de bureaux et de culture (Machines de l’île). Lignes de tramway en étoile. Au-delà : communes périurbaines jusqu’à 30 km."],
+   ["Doc. 4 · Données INSEE","Commune : 257 000 hab. (1975), 241 000 (1982), 270 000 (1999), 325 000 (2022). En 1946, la commune représentait 71 % de la population de l’agglomération, en 1999 seulement 50 %. Aire d’attraction : environ 1,02 million d’hab. (2020)."]],
+  qs:[
+   ["Présente le site et la situation de Nantes.","Nantes est sur la Loire, à la confluence avec l’Erdre, au fond de l’estuaire. Ce site portuaire en a fait un grand port de commerce dès le XVIIIe siècle, puis une ville industrielle (chantiers navals, agroalimentaire)."],
+   ["Que montre le passage de 71 % à 50 % de la population de l’agglomération dans la commune de Nantes ?","La croissance se fait surtout en dehors de la commune-centre, dans la banlieue : c’est l’étalement urbain. La ville réelle déborde de la commune."],
+   ["Décris et explique ce qui s’est passé sur l’île de Nantes depuis 1987.","Les chantiers navals ferment en 1987 (désindustrialisation) et laissent une grande friche. Elle a été reconvertie en quartier mixte de logements, bureaux, écoles, lieux culturels (Machines de l’île). C’est la tertiarisation et la métropolisation, comme Confluence à Lyon."],
+   ["Explique la courbe de la population de la commune.","Baisse entre 1975 et 1982 (départ vers la banlieue et le périurbain), puis forte hausse depuis 1990 : la ville attire des jeunes, des étudiants et des cadres (emplois tertiaires, qualité de vie, tramway réintroduit en 1985). Risque : hausse des prix et gentrification."],
+   ["Montre les étapes en 3 phrases.","Avant 1950 : un port et une ville industrielle serrés sur la Loire. 1950-1980 : croissance rapide, grands ensembles et banlieues. Depuis 1980 : désindustrialisation, reconversion des friches, métropolisation et périurbanisation."]]
+ },
+ {id:"tls",nom:"Toulouse",e:"✈️",x:1.4442,y:43.6047,
+  id_:[["Site","Sur la Garonne, dans une large plaine ; le canal du Midi (XVIIe siècle) contourne la vieille ville"],
+       ["Commune de Toulouse","environ 374 000 hab. (1975) → 348 000 (1982) → 359 000 (1990) → 472 000 (2015) → 515 000 (2023)"],
+       ["Unité urbaine","environ 1,04 million d’hab. (2019), 81 communes"],
+       ["Aire d’attraction","environ 1,47 million d’hab. (2020), 527 communes"]],
+  docs:[
+   ["Doc. 1 · Carte d’état-major (vers 1850)","La ville rose est concentrée sur la rive droite de la Garonne, avec le faubourg Saint-Cyprien sur la rive gauche. Le canal du Midi forme un arc au nord et à l’est. Autour : une grande plaine agricole et des villages (Blagnac, Colomiers, Balma)."],
+   ["Doc. 2 · Photo aérienne (vers 1950)","La ville a franchi le canal. Une gare et des usines, dont celles de l’aviation (Latécoère, puis Sud-Aviation). Les villages autour restent séparés par des champs."],
+   ["Doc. 3 · Carte actuelle","Une agglomération très étendue et peu dense, entourée par le périphérique. Le Mirail, grand ensemble des années 1960-1970. À l’ouest, Blagnac et Colomiers : aéroport, usines Airbus, zones d’activités. Au sud-est : le CNES et le pôle spatial. Métro. Au-delà, des lotissements à perte de vue sur des dizaines de kilomètres."],
+   ["Doc. 4 · Données INSEE","Commune : 374 000 hab. (1975), 348 000 (1982), 359 000 (1990), 472 000 (2015), 515 000 (2023). Aire d’attraction : environ 1,47 million d’hab. sur 527 communes. Densité de la commune parmi les plus faibles des grandes villes françaises."]],
+  qs:[
+   ["Quelle activité explique la croissance de Toulouse depuis 1950 ?","L’aéronautique et le spatial : usines d’aviation dès 1917, puis décentralisation d’entreprises et de centres de recherche (Sud-Aviation, Concorde, Airbus à Blagnac, CNES). Ces emplois qualifiés attirent des ingénieurs et des cadres : c’est une technopole."],
+   ["Que montrent les 527 communes de l’aire d’attraction ?","L’influence de Toulouse s’étend sur un espace immense : la couronne périurbaine est très vaste. C’est le signe d’un fort étalement urbain, avec une forte dépendance à la voiture et de longues migrations pendulaires."],
+   ["Le Mirail : de quelle étape est-ce l’exemple ?","De l’étape 1950-1980 : grand ensemble construit pour loger rapidement une population en forte croissance. Aujourd’hui, c’est un quartier populaire en rénovation urbaine : exemple de fragmentation socio-spatiale."],
+   ["Compare Toulouse et Lyon.","Points communs : même succession d’étapes (ville compacte, banlieues et grands ensembles, puis métropolisation et périurbanisation). Différence : Toulouse est moins dense et plus étalée, et sa croissance repose sur une spécialisation dans les hautes technologies (aéronautique, spatial)."],
+   ["Rédige l’idée principale d’un paragraphe sur la métropolisation à Toulouse.","Ainsi, Toulouse est devenue une métropole grâce à l’aéronautique et au spatial, mais sa croissance rapide s’accompagne d’un étalement urbain très fort."]]
+ },
+ {id:"gre",nom:"Grenoble",e:"🏔️",x:5.7245,y:45.1885,
+  id_:[["Site","Dans une cluse, à la confluence de l’Isère et du Drac, entourée par la Chartreuse, le Vercors et Belledonne"],
+       ["Commune de Grenoble","environ 166 000 hab. (1975) → 151 000 (1990) → 156 000 (2023)"],
+       ["Unité urbaine","environ 456 000 hab. (2022)"],
+       ["Aire d’attraction","environ 720 000 hab. (2020), 204 communes"]],
+  docs:[
+   ["Doc. 1 · Carte d’état-major (vers 1850)","Une ville fortifiée serrée entre l’Isère et la Bastille. Autour, une plaine humide et agricole, avec des villages isolés (Échirolles, Saint-Martin-d’Hères, Fontaine, Meylan). Les montagnes bloquent l’horizon."],
+   ["Doc. 2 · Photo aérienne (vers 1950)","Les remparts ont disparu, la ville s’étend vers le sud. Usines liées à la houille blanche (hydroélectricité), papeteries, ganterie. Les villages de la plaine restent séparés."],
+   ["Doc. 3 · Carte actuelle","La plaine est entièrement urbanisée en forme d’Y, le long des trois vallées. Quartier de la Villeneuve et grands ensembles des années 1960-1970 (accélérés par les Jeux olympiques de 1968). Campus de Saint-Martin-d’Hères. Centres de recherche et microélectronique sur la Presqu’île et dans la vallée du Grésivaudan (Meylan, Crolles). Lignes de tramway. Lotissements qui remontent les vallées (Voironnais, Trièves) et les pentes."],
+   ["Doc. 4 · Données INSEE","Commune : 166 000 hab. (1975), 151 000 (1990), 156 000 (2023). Unité urbaine : environ 456 000 hab. Aire d’attraction : environ 720 000 hab. (2020), une des grandes aires où les cadres sont les plus nombreux."]],
+  qs:[
+   ["En quoi le site de Grenoble est-il une contrainte ?","Les montagnes limitent la place : la ville ne peut s’étendre que dans la plaine puis le long des vallées. La commune-centre est saturée, d’où une croissance qui se fait dans les vallées et sur les pentes."],
+   ["Pourquoi la commune de Grenoble ne gagne-t-elle plus d’habitants alors que l’aire d’attraction grandit ?","La commune-centre est pleine et chère : les habitants s’installent en banlieue puis dans les communes périurbaines des vallées (Grésivaudan, Voironnais). La croissance se fait dans les couronnes."],
+   ["Quelle est la spécialité de la métropole grenobloise ?","La recherche et les hautes technologies (centres de recherche, microélectronique, universités) : une technopole qui attire beaucoup de cadres et d’ingénieurs."],
+   ["Les JO de 1968 : de quelle étape sont-ils le symbole ?","De la croissance rapide des années 1950-1970 : grands ensembles (Villeneuve), routes, équipements. Grenoble est alors l’une des villes de France qui grandit le plus vite."],
+   ["Comment vérifier ton étude de cas sur le terrain, près de chez toi ?","Observer les lotissements récents des communes du Voironnais et les trajets quotidiens vers Grenoble : ce sont la périurbanisation et les migrations pendulaires."]]
+ }
+];
+function renderCasMenu(){
+  let h="";CAS.forEach((c,i)=>{const d=S.cas[c.id]||{};const n=Object.keys(d).length;
+    h+=`<button class="tile" data-cs="${i}"><span class="ico">${c.e}</span><b>${c.nom}</b><span class="muted">${n>=c.qs.length?"terminé ✔":n+" / "+c.qs.length+" questions"}</span></button>`;});
+  html($("#casMenu"),h);
+  document.querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>renderCas(+b.dataset.cs));
+}
+function renderCas(i,noScroll){
+  const c=CAS[i];S.cas[c.id]=S.cas[c.id]||{};const d=S.cas[c.id];
+  let h=`<div class="card"><h3 style="margin-top:0">${c.e} ${c.nom} : carte d’identité</h3><table class="data">${c.id_.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
+  <p class="muted">Sources : INSEE, recensements de la population, unités urbaines 2019-2022 et zonage en aires d’attraction des villes 2020. Chiffres arrondis.</p>
+  <a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${rlt(c.x,c.y)}">🛰️ Voir 1950 et aujourd’hui sur Remonter le temps (IGN)</a>
+  <p class="muted">Astuce : dans le menu de gauche, choisis aussi « Carte de l’état-major (1820-1866) » pour comparer avec le XIXe siècle. Zoome et dézoome : la tache urbaine saute aux yeux.</p></div>`;
+  h+=`<div class="card"><h3 style="margin-top:0">Le corpus d’entraînement</h3><p class="muted">Ces documents sont décrits avec des mots pour s’entraîner sans manuel. Le jour du contrôle, tu auras de vraies cartes : cherche les mêmes indices.</p>${c.docs.map(x=>`<p><b>${x[0]}</b><br>${x[1]}</p>`).join("")}</div>`;
+  h+=`<div class="card"><h3 style="margin-top:0">Questions</h3><p class="muted">Réponds dans ta tête ou sur une feuille, <b>avec une explication</b>, puis ouvre le corrigé et note-toi honnêtement.</p>`;
+  c.qs.forEach((q,k)=>{const st=d[k];
+    h+=`<div style="margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--line)"><b>${k+1}. ${q[0]}</b>
+    <details><summary>Voir le corrigé</summary><p>${q[1]}</p>
+    <div class="btnrow"><button class="small" style="background:var(--ok)" data-cq="${k}" data-v="2">J’avais l’essentiel</button><button class="small orange" data-cq="${k}" data-v="1">J’avais à moitié</button></div></details>
+    ${st?`<span class="tag">${st==2?"✔ acquis":"◐ à revoir"}</span>`:""}</div>`;});
+  h+=`</div><div class="card warm"><h3 style="margin-top:0">✍️ À toi : rédige un paragraphe</h3><p>Choisis une étape et rédige un paragraphe avec la pyramide : <b>j’observe (doc. n°…) → j’explique (pourquoi ?) → j’en tire l’idée (Ainsi…)</b>. Puis fais-le vérifier avec le <a href="#" data-go="ia">prompt IA n° 2</a>.</p>
+  <textarea id="casPara" placeholder="Le document 2 montre que… Cela s’explique par… Ainsi…">${(S.cas[c.id+"_p"]||"")}</textarea>
+  <div class="btnrow"><button id="casParaOk">J’ai rédigé mon paragraphe</button><button class="ghost" id="casBack">← Autres villes</button></div></div>`;
+  html($("#casZone"),h);
+  $("#casZone").querySelectorAll("[data-cq]").forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.cq,v=+b.dataset.v,first=!d[k];d[k]=v;save();
+    if(first)addXP(v==2?6:3);
+    renderCas(i,true);renderCasMenu();
+    if(Object.keys(d).length===c.qs.length&&first)setTimeout(()=>toast(c.nom+" terminée ! "+(Object.values(d).filter(x=>x==2).length>=4?"Belle maîtrise.":"Reviens sur les « à revoir » demain.")),2800);
+  });
+  $("#casPara").addEventListener("input",e=>{S.cas[c.id+"_p"]=e.target.value;save();});
+  $("#casParaOk").onclick=()=>{const v=$("#casPara").value.trim();if(v.length<200){toast("Encore un effort : au moins 4 phrases.");return;}
+    if(!S.cas[c.id+"_pok"]){S.cas[c.id+"_pok"]=1;S.para++;save();addXP(20,/ainsi|donc/i.test(v)?"Paragraphe avec une vraie idée principale !":"Bien ! Pense à finir par « Ainsi… » ou « Donc… ».");}
+    else toast("Déjà validé : fais-le relire avec le prompt IA n° 2.");};
+  $("#casBack").onclick=()=>{$("#casZone").innerHTML="";window.scrollTo(0,0);};
+  if(!noScroll)$("#casZone").scrollIntoView({behavior:"smooth"});
+}
+
+function jeuBtn(id,key,label){const b=$(id);const upd=()=>{if(S[key]){b.textContent=typo(label+" ✔");b.disabled=true;}};upd();
+  b.onclick=()=>{if(S[key])return;S[key]=1;save();addXP(8,"Bien joué ! Tu sais maintenant où sont les métropoles.");upd();};}
+jeuBtn("#jeuFr","jeuFr","Jeu France fait");jeuBtn("#jeuMonde","jeuMonde","Jeu Monde fait");
+
+/* ==========================================================
+   MÉTHODE DU JOUR J
+   ========================================================== */
+const METHODE=`
+<div class="card"><h3 style="margin-top:0">1 · L’étude de cas (corpus de cartes et de données) <span class="tag o">le plus probable</span></h3>
+<p><b>Au brouillon (20 à 30 min)</b></p>
+<ol class="list-tight">
+<li>Lis la consigne et surligne les mots clés (comme tu l’as fait pour Saint-Just : c’était bien).</li>
+<li>Pour chaque document : nature, date, source. Une carte d’état-major date des années 1820-1866.</li>
+<li>Fais un tableau à 3 colonnes : <b>avant 1950 / 1950-1980 / depuis 1980</b>. Range dans chaque colonne ce que tu <b>vois</b> et ce que tu <b>sais</b> (le cours sur Lyon).</li>
+<li>Repère le site (fleuve, confluence, relief) et la tache urbaine à chaque date.</li>
+<li>Fais les calculs simples avec les données : la population a-t-elle augmenté ou baissé ? Dans la commune ou autour ?</li>
+</ol>
+<p><b>La rédaction</b></p>
+<ul class="list-tight">
+<li><b>Introduction</b> : présentation des documents, contexte (la métropolisation), la question, l’annonce du plan. C’est ta fiche de méthode !</li>
+<li><b>Une partie par étape</b> (ou par idée de la consigne). Chaque paragraphe = la pyramide : <i>« Le document 2 montre… »</i> → <i>« Cela s’explique par… »</i> → <i>« Ainsi… »</i>.</li>
+<li><b>Conclusion</b> : bref résumé des étapes + ouverture (comparaison avec Lyon).</li>
+</ul></div>
+
+<div class="card"><h3 style="margin-top:0">2 · Les questions courtes sur documents</h3>
+<ul class="list-tight">
+<li>Réponds par une phrase complète qui reprend les mots de la question.</li>
+<li>Cite le document (numéro, chiffre, date) <b>puis</b> explique. Une réponse qui ne fait que recopier le document vaut la moitié des points.</li>
+<li>Quand on te demande « Expliquez », il faut un « parce que ».</li>
+<li>Gère ton temps : regarde le barème et passe plus de temps sur les questions qui rapportent le plus.</li>
+</ul></div>
+
+<div class="card"><h3 style="margin-top:0">3 · La composition</h3>
+<p>Sujet possible : <i>« Comment les espaces urbains français ont-ils évolué depuis le milieu du XIXe siècle ? »</i> ou <i>« La métropolisation transforme-t-elle les villes françaises ? »</i></p>
+<ul class="list-tight">
+<li>Plan chronologique simple, celui de ton cours : I. Avant 1950, une ville compacte qui s’industrialise. II. 1950-1980, l’explosion urbaine. III. Depuis 1980, métropolisation et périurbanisation.</li>
+<li>Chaque argument appuyé sur un <b>exemple précis</b> : Lyon d’abord (Part-Dieu, Confluence, Rillieux-la-Pape, Croix-Rousse, Ambérieu-en-Bugey), puis une autre ville.</li>
+<li>Un <b>schéma</b> (commune-centre, banlieue, couronne) rapporte souvent des points.</li>
+</ul></div>
+
+<div class="card soft"><h3 style="margin-top:0">📌 Fiche-réflexes (à relire mardi soir)</h3>
+<ul class="list-tight">
+<li>Je ne recopie pas : <b>j’observe → j’explique → je conclus</b>.</li>
+<li>J’interdis « en expliquant que » et « on sait que ». Pas de « on ».</li>
+<li>Chaque paragraphe se termine par « Ainsi… » ou « Donc… ».</li>
+<li>Trois étapes : <b>avant 1950</b> (site, ville compacte, industrie) · <b>1950-1980</b> (exode rural, banlieues, grands ensembles) · <b>depuis 1980</b> (désindustrialisation, tertiarisation, métropolisation, gentrification, périurbanisation).</li>
+<li>Commune ≠ unité urbaine ≠ aire d’attraction.</li>
+<li>Je garde 10 minutes pour me relire.</li>
+</ul></div>`;
+
+/* ==========================================================
+   PROMPTS IA
+   ========================================================== */
+const PROMPTS=[
+ {t:"Prompt n° 1 · Corriger mon paragraphe d’histoire (Saint-Just)",u:"Joins une photo de ton paragraphe réécrit (étape 4 de l’atelier) ou colle-le après le prompt.",
+  p:`Tu es mon professeur d'histoire-géographie de lycée. Je suis en Première. Mon dernier devoir était l'analyse d'un extrait de Saint-Just, « L'Esprit de la Révolution et de la Constitution de France » (1790-1791). La consigne : montrer que l'auteur justifie la séparation des pouvoirs, le choix d'un gouvernement représentatif et le mode de suffrage.
+
+Mon défaut principal : je paraphrase. Je recopie la citation puis je la redis avec d'autres mots, sans rien expliquer.
+
+Voici mon paragraphe réécrit : [colle ton paragraphe ou joins la photo]
+
+Règles :
+1. Ne réécris PAS mon paragraphe à ma place.
+2. Pour chaque phrase, indique si c'est une citation, une paraphrase, une explication ou une idée principale.
+3. Signale les erreurs historiques.
+4. Pose-moi au maximum 3 questions pour m'aider à ajouter des connaissances.
+5. Donne-moi une note sur 5 pour la méthode « citation, explication, idée principale » et un seul conseil prioritaire.`},
+ {t:"Prompt n° 2 · Vérifier un paragraphe d’étude de cas en géographie",u:"Après une étude de cas de l’appli (Bordeaux, Nantes, Toulouse ou Grenoble).",
+  p:`Tu es mon professeur de géographie de lycée. Je suis en Première et je révise le chapitre sur l'évolution des espaces urbains en France et la métropolisation. En classe, nous avons étudié Lyon. Je m'entraîne sur une autre métropole : [nom de la ville].
+
+Mon paragraphe doit suivre cette méthode : j'observe un document (« Le document X montre… »), j'explique pourquoi avec mes connaissances, puis je conclus par une idée principale (« Ainsi… »).
+
+Voici mon paragraphe : [colle ton paragraphe]
+
+Règles :
+1. Ne rédige pas à ma place.
+2. Souligne les passages où je décris sans expliquer.
+3. Vérifie que j'utilise correctement ces notions : unité urbaine, aire d'attraction, périurbanisation, métropolisation, gentrification, désindustrialisation.
+4. Corrige les erreurs de faits, avec prudence si tu n'es pas sûr d'un chiffre.
+5. Termine par une note sur 5 et un seul conseil.`},
+ {t:"Prompt n° 3 · M’interroger à l’oral (10 minutes)",u:"Idéal en séance longue, ou la veille au soir.",
+  p:`Interroge-moi comme un professeur pour un contrôle de géographie de Première sur l'évolution des espaces urbains en France (étude de cas de Lyon, métropolisation, périurbanisation, gentrification, désindustrialisation, unité urbaine, pôle, couronne, aire d'attraction des villes, migrations pendulaires).
+
+Règles :
+- Pose UNE question à la fois et attends ma réponse.
+- Alterne définitions, exemples sur Lyon et questions « Pourquoi ? ».
+- Si je réponds en décrivant sans expliquer, demande-moi « Pourquoi ? » ou « Donc ? ».
+- Après 8 questions, fais un bilan : mes 2 points forts et les 2 notions à revoir.
+- Sois encourageant mais exigeant.`},
+ {t:"Prompt n° 4 · Fabriquer un nouveau sujet d’entraînement",u:"Pour s’entraîner sur une métropole inattendue (Rennes, Montpellier, Lille…).",
+  p:`Crée-moi un sujet d'entraînement de géographie de Première, comme un contrôle de 2 heures : une étude de cas sur la métropole de [ville] à partir d'un corpus de 4 documents décrits avec des mots (une carte d'état-major du XIXe siècle, une carte ou photo aérienne vers 1950, une carte actuelle, un tableau de données démographiques de l'INSEE).
+
+La consigne doit me demander de montrer les étapes de l'évolution de l'espace urbain (avant 1950, 1950-1980, depuis 1980) et de comparer avec Lyon.
+
+Donne-moi d'abord UNIQUEMENT le sujet. Ne donne la correction que quand je t'enverrai ma réponse, et corrige-la alors en repérant la paraphrase (description sans explication). Si tu n'es pas certain d'un chiffre, indique qu'il est approximatif.`}
+];
+function renderIA(){
+  let h="";PROMPTS.forEach((p,i)=>{h+=`<div class="card"><h3 style="margin-top:0">${p.t}</h3><p class="muted">${p.u}</p><div class="prompt" id="pr${i}"></div><div class="btnrow"><button data-cp="${i}">📋 Copier le prompt</button></div></div>`;});
+  h+=`<div class="card soft"><b>Comment faire ?</b><ol class="list-tight"><li>Copie le prompt.</li><li>Ouvre une IA (Claude, ChatGPT, Le Chat…).</li><li>Colle, remplace ce qui est entre crochets, joins une photo si besoin.</li><li>Corrige toi-même ton texte à partir de ses remarques.</li></ol></div>`;
+  html($("#iaZone"),h);
+  PROMPTS.forEach((p,i)=>{$("#pr"+i).textContent=typo(p.p);});
+  document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{
+    const t=typo(PROMPTS[+b.dataset.cp].p);
+    let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){
+      const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy");}catch(_){}ta.remove();}
+    if(ok){S.prompts++;save();if(S.prompts===1)addXP(5,"Prompt copié ! Colle-le dans ton IA.");else toast("Prompt copié !");checkBadges();}
+    else toast("Copie impossible : sélectionne le texte à la main.");
+  });
+}
+
+/* ==========================================================
+   BADGES
+   ========================================================== */
+const allPlan=()=>{let n=0;PLAN.forEach((p,d)=>{p.tasks.forEach((t,i)=>{n++;});});return n;};
+const BADGES=[
+ {id:"start",e:"🚀",t:"Décollage",d:"Cocher ta première mission",c:()=>Object.keys(S.plan).length>=1},
+ {id:"detect",e:"🔍",t:"Détecteur de paraphrase",d:"Au moins 6/7 à l’étape 1 de l’atelier",c:()=>(S.atelier.s1||0)>=6},
+ {id:"archi",e:"🏛️",t:"Architecte",d:"Reconstruire la pyramide",c:()=>!!S.atelier.s2},
+ {id:"plume",e:"✍️",t:"Plume libérée",d:"Réécrire ton paragraphe d’histoire",c:()=>!!S.atelier.s4},
+ {id:"pont",e:"🌉",t:"Pont histoire-géo",d:"Réussir l’étape 5 de l’atelier",c:()=>!!S.atelier.s5},
+ {id:"cerveau",e:"🧠",t:"Dictionnaire vivant",d:"Savoir 20 notions",c:()=>Object.keys(S.notions).length>=20},
+ {id:"sniper",e:"🎯",t:"Sans faute",d:"Faire 100 % à un quiz",c:()=>QUIZ.some(q=>S.quiz[q.id]===q.qs.length)},
+ {id:"quiz3",e:"🧩",t:"Triple quiz",d:"Terminer les 3 quiz",c:()=>QUIZ.every(q=>S.quiz[q.id]!=null)},
+ {id:"carto",e:"🗺️",t:"Lecteur de cartes",d:"Terminer une étude de cas",c:()=>CAS.some(c=>Object.keys(S.cas[c.id]||{}).length>=c.qs.length)},
+ {id:"tour",e:"🇫🇷",t:"Tour de France",d:"Terminer les 4 études de cas",c:()=>CAS.every(c=>Object.keys(S.cas[c.id]||{}).length>=c.qs.length)},
+ {id:"ia",e:"🤖",t:"Duo avec l’IA",d:"Copier un prompt et rédiger 2 paragraphes",c:()=>S.prompts>=1&&S.para>=2},
+ {id:"atlas",e:"📍",t:"Atlas vivant",d:"Faire les deux jeux de localisation (France et monde)",c:()=>!!(S.jeuFr&&S.jeuMonde)},
+ {id:"long",e:"💪",t:"Marathonien",d:"Faire une séance longue d’une heure",c:()=>Object.keys(S.plan).some(k=>k.endsWith("L"))},
+ {id:"pret",e:"🏆",t:"Prêt pour mercredi",d:"Cocher toutes les missions de 15 minutes",c:()=>{let ok=true;PLAN.forEach((p,d)=>p.tasks.forEach((t,i)=>{if(!S.plan[planKey(d,i)])ok=false;}));return ok;}}
+];
+function checkBadges(){
+  BADGES.forEach(b=>{if(!S.badges[b.id]&&b.c()){S.badges[b.id]=1;save();setTimeout(()=>modal(b.e,"Badge débloqué : "+b.t,b.d+". Bravo !"),400);}});
+  renderBadgeCount();
+}
+function renderBadgeCount(){const n=Object.keys(S.badges).length;$("#badgeCount").textContent=n+" / "+BADGES.length+" badges";}
+function renderBadges(){
+  const n=Object.keys(S.badges).length;
+  $("#badgeIntro").textContent=typo(n===0?"Aucun badge pour l’instant : commence par la mission du jour !":n===BADGES.length?"Tous les badges ! Tu es prêt pour mercredi.":n+" badge"+(n>1?"s":"")+" sur "+BADGES.length+". Continue !");
+  html($("#badgeGrid"),BADGES.map(b=>`<div class="badge ${S.badges[b.id]?"got":""}"><div class="e">${b.e}</div><b>${b.t}</b><small>${b.d}</small></div>`).join(""));
+}
+$("#resetAll").onclick=()=>{if(confirm(typo("Tout effacer ? Les points et les badges seront perdus."))){S={xp:0,badges:{},plan:{},notions:{},quiz:{},atelier:{},cas:{},prompts:0,para:0};save();location.reload();}};
+
+/* ==========================================================
+   ACCUEIL
+   ========================================================== */
+function renderHome(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.round((EXAM-today)/864e5);
+  $("#jx").textContent=days>0?"J-"+days:days===0?"Jour J":"Fini";
+  let p=PLAN.find(x=>x.date.getTime()===today.getTime());
+  let h;
+  if(days===0)h="C’est aujourd’hui. Respire, lis bien la consigne, fais ton tableau des 3 étapes au brouillon, et applique la pyramide. Tu es prêt. 💪";
+  else if(days<0)h="Le contrôle est passé. Quelle que soit la note, regarde quels paragraphes ont marché : la pyramide servira à tous tes devoirs.";
+  else if(!p){p=PLAN[0];h=`<b>Pour démarrer :</b> ${p.short}<ul class="list-tight">${p.tasks.map(t=>"<li>"+t[0]+"</li>").join("")}</ul><button data-go="plan">Ouvrir le planning</button>`;}
+  else{const d=PLAN.indexOf(p);const done=p.tasks.every((t,i)=>S.plan[planKey(d,i)]);
+    h=`<b>${p.lab} · ${p.short}</b>${done?" <span class='tag'>fait ✔</span>":""}<ul class="list-tight">${p.tasks.map((t,i)=>`<li>${S.plan[planKey(d,i)]?"✅ ":""}${t[0]}</li>`).join("")}${p.long?`<li><span class="tag o">bonus 1 h</span>${p.long[0]}</li>`:""}</ul><button data-go="plan">Ouvrir le planning</button>`;}
+  html($("#todayMission"),h);
+  renderBadgeCount();
+}
+
+/* ==========================================================
+   Démarrage
+   ========================================================== */
+renderXP();renderPlan();renderAtelier();buildDeck();renderNotions();renderQuizMenu();renderCasMenu();
+html($("#methodeZone"),METHODE);renderIA();renderHome();
+typoDom(document.body);
+</script>
+</body>
+</html>
